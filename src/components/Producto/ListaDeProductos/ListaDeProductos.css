@@ -1,6 +1,13 @@
 .lista-de-productos {
   display: flex;
   flex-wrap: wrap;
+  justify-content:left;
+  gap: 1rem;
+  padding: 1rem;
+}
+.lista-de-productos1 {
+  display: flex;
+  flex-wrap: wrap;
   justify-content:center;
   gap: 1rem;
   padding: 1rem;
