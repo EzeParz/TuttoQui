@@ -1,9 +1,15 @@
 .lista-de-productos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content:left;
-  gap: 1rem;
+  --ancho-tarjeta: 20rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, min(100%, var(--ancho-tarjeta)));
+  justify-content: center;
+  gap: 3rem;
   padding: 1rem;
+}
+
+.lista-de-productos > .tarjeta-de-producto {
+  width: 100%;
+  margin: 0;
 }
 .lista-de-productos1 {
   display: flex;
