@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 10px;
   margin-bottom: 20px;
-  width: 40%;
+  width: min(calc(100% - 2rem), 36rem);
 }
 
 .formulario label {

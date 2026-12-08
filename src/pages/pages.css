@@ -38,3 +38,27 @@ body{
     margin-top: 1rem;
     padding-left: 10rem;
 }
+
+.main-content:has(> .lista-de-productos, > .lista-de-productos1) {
+    padding-inline: 0;
+}
+
+.tituloInicioCarrito,
+.pCart {
+    padding-inline-start: clamp(0rem, 5vw, 4rem);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+    .tituloInicioCarrito {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+    }
+
+    .pCart {
+        font-size: 1.25rem;
+    }
+
+    .main-content:has(> .tituloInicioCarrito) .rounded {
+        padding-inline: 0.75rem !important;
+    }
+}

@@ -38,3 +38,14 @@
   box-sizing: border-box;
   border-bottom: 1px solid #ebd8d8;
 }
+
+.lista-de-productos > .tarjeta-de-producto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lista-de-productos > .tarjeta-de-producto .btnes {
+  margin-top: auto;
+}

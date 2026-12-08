@@ -25,3 +25,32 @@ ul {
   text-align: center;
   font-size: 1.5rem;
 }
+
+@media (max-width: 1199px) {
+  .producto-en-carrito {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-inline: 0;
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .producto-en-carrito img {
+    width: 6rem;
+    height: 6rem;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  .producto-en-carrito h3 {
+    width: 100%;
+  }
+
+  .producto-en-carrito h3,
+  .producto-en-carrito p {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+}

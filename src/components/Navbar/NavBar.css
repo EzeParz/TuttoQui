@@ -62,3 +62,32 @@
         gap: 1rem;
     }
 }
+
+@media (max-width: 767px) {
+    .logoNav {
+        width: min(11rem, 58vw);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+    .navbar > .container {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 0.5rem;
+    }
+
+    .navbar .navbar-nav:not(.nav-actions) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar .nav-actions {
+        grid-column: 2;
+        grid-row: 1;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
