@@ -33,22 +33,28 @@ function Login() {
     }
 
     return (
-        <form onSubmit={handleLogin}>
-            <input
-                type="email"
-                placeholder="Correo electrónico"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-            />
-            <input
-                type="password"
-                placeholder="Contraseña"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-            />
-            {errorLogin && <p role="alert">{errorLogin}</p>}
-            <button type="submit">Iniciar sesión</button>
-        </form>
+        <>
+            <div>
+                <h2>Iniciar Sesion</h2>
+                <form onSubmit={handleLogin}>
+                    <input
+                        type="email"
+                        placeholder="Correo electrónico"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
+                    <input
+                        type="password"
+                        placeholder="Contraseña"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+                    {errorLogin && <p role="alert">{errorLogin}</p>}
+                    <button type="submit">Iniciar sesión</button>
+                </form>
+            </div>
+        </>
+
     )
 }
 

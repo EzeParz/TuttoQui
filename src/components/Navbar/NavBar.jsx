@@ -40,6 +40,14 @@ function NavBar() {
                 VERDURAS
               </Link>
             </li>
+            {user?.rol === 'admin' && (
+              <li className='nav-item'>
+                <Link to="/gestion" className="nav-link nav-li-animacion">
+                  GESTION PRODUCTOS
+                </Link>
+              </li>
+            )}
+
           </ul>
 
           <ul className="navbar-nav nav-actions">
@@ -48,6 +56,25 @@ function NavBar() {
             </li> */}
 
 
+
+
+            {user ? (
+              <>
+                <span>Hola <strong>{user.rol === 'admin' ? 'Admin' : (user.nombre || user.email)}</strong></span>
+
+
+
+                <button onClick={logout} className="btn btn-outline-danger">
+                  Cerrar sesión
+                </button>
+
+              </>
+            ) : (
+              <Link to="/login" className="nav-link nav-li-animacion d-inline-flex align-items-center">
+                <i className="bi bi-person-fill fs-4 p-1" aria-hidden="true"></i>
+              </Link>
+
+            )}
             <li className="nav-item">
               <Link to="/carrito" className="nav-link nav-li-animacion">
                 <span className="d-inline-flex align-items-center gap-2">
@@ -56,27 +83,6 @@ function NavBar() {
                 </span>
               </Link>
             </li>
-
-            {user ? (
-              <>
-                <span>Hola {user.rol === 'admin' ? 'admin' : (user.nombre || user.email)}</span>
-
-                {user.rol === 'admin' && (
-                  <Link to="/gestion" className="nav-link nav-li-animacion">
-                    Administrar productos
-                  </Link>
-                )}
-
-                <button onClick={logout} className="btn btn-outline-danger">
-                  Cerrar sesión
-                </button>
-              </>
-            ) : (
-              <Link to="/login" className="nav-link nav-li-animacion d-inline-flex align-items-center">
-                <i class="bi bi-person-fill fs-4 p-1" aria-hidden="true"></i>
-              </Link>
-
-            )}
 
           </ul>
         </div>

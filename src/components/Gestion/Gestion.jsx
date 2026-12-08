@@ -120,6 +120,7 @@ function Gestion() {
 
                 setProductosAEditar(null);
                 alert('Producto actualizado exitosamente');
+                setDatosForm(estadoInicialForm);
             } else {
                 const creado = await createProducto(producto);
 
