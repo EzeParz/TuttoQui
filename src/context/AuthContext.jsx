@@ -70,16 +70,18 @@ export const AuthProvider = ({ children }) => {
             setUser(null);
 
             let rol = 'user';
+            let nombre = currentUser.displayName;
             try {
                 const userRef = doc(db, 'UsuariosRoles', currentUser.uid);
                 const userSnap = await getDoc(userRef);
+                nombre = userSnap.data()?.nombre ?? nombre;
                 rol = userSnap.data()?.rol ?? 'user';
             } catch (error) {
                 console.error('Error al obtener el rol del usuario', error);
             }
 
             if (currentRevision === revision) {
-                setUser({ ...currentUser, rol });
+                setUser({ ...currentUser, rol, nombre });
                 setLoading(false);
             }
         });

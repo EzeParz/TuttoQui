@@ -59,7 +59,7 @@ function NavBar() {
 
             {user ? (
               <>
-                <span>Hola {user.nombre}</span>
+                <span>Hola {user.rol === 'admin' ? 'admin' : (user.nombre || user.email)}</span>
 
                 {user.rol === 'admin' && (
                   <Link to="/gestion" className="nav-link nav-li-animacion">
