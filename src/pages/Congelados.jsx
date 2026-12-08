@@ -1,10 +1,11 @@
 import React from 'react'
 import ContainerDeProductosCongelados from '../components/Producto/ContainerDeProductos/ContainerDeProductosCongelados'
+import './pages.css'
 
 function Congelados() {
   return (
-    <div>
-        <h1 className="tituloInicio">Congelados</h1>
+    <div className='main-content'>
+        <h1 className="tituloInicio my-5">Congelados</h1>
         <ContainerDeProductosCongelados />
     </div>
   )

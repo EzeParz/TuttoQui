@@ -6,6 +6,27 @@
   gap: 3rem;
   padding: 1rem;
 }
+.lista-de-productos-a-editar li, .lista-de-productos-a-editar .encabezado-productos {
+  display: grid;
+  grid-template-columns: 4rem 4rem 11rem 4rem 4rem minmax(8rem, 1fr) minmax(8rem, 1fr) 5rem;
+  align-items: center;
+  gap: 3rem;
+  margin: 0 2rem;
+  padding: 0.5rem 1rem;
+}
+
+.lista-de-productos-a-editar .encabezado-productos {
+  font-weight: 700;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.lista-de-productos-a-editar span {
+  overflow-wrap: anywhere;
+}
+.lista-de-productos-a-editar img{
+  width: 4rem;
+}
 
 .lista-de-productos > .tarjeta-de-producto {
   width: 100%;
@@ -17,4 +38,22 @@
   justify-content:center;
   gap: 1rem;
   padding: 1rem;
+}
+.acciones{
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.acciones button{
+  --tamaño-boton: 2.5rem;
+  width: var(--tamaño-boton);
+  height: var(--tamaño-boton);
+  border-radius: 20%;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: transparent;
+}
+.acciones i{
+  font-size: 1.5rem;
 }

@@ -1,12 +1,19 @@
 import { Link } from 'react-router'
 const logo = '/img/logo/logo-tuttoqui-redisenado.png'
 import React from 'react'
-import './NavBar.css' 
+import './NavBar.css'
+import { useCarrito } from '../../context/CarritoContext.jsx'
+import { useAuth } from '../../context/AuthContext.jsx'
 
 
 function NavBar() {
+  const { carrito } = useCarrito();
+  const totalItems = carrito.reduce((total, item) => total + item.quantity, 0);
+
+  const { user, logout } = useAuth();
+
   return (
-    <nav className="navbar navbar-expand-md navbar-light bg-light01" aria-label="Navegación principal">
+    <nav className="navbar navbar-expand-md navbar-light bg-light01 sticky-top" aria-label="Navegación principal">
       <div className="container">
         <Link className="navbar-brand logoNav" to="/">
           <img className="logo" src={logo} alt="TuttoQui - Inicio" />
@@ -36,12 +43,41 @@ function NavBar() {
           </ul>
 
           <ul className="navbar-nav nav-actions">
-            <li className="nav-item">
+            {/* <li className="nav-item">
               <a href="" className="nav-link nav-li-animacion">PERFIL</a>
-            </li>
+            </li> */}
+
+
             <li className="nav-item">
-              <a href="" className="nav-link nav-li-animacion">CARRITO</a>
+              <Link to="/carrito" className="nav-link nav-li-animacion">
+                <span className="d-inline-flex align-items-center gap-2">
+                  <i className="bi bi-basket3-fill fs-5" aria-hidden="true" />
+                  <span>{totalItems}</span>
+                </span>
+              </Link>
             </li>
+
+            {user ? (
+              <>
+                <span>Hola {user.nombre}</span>
+
+                {user.rol === 'admin' && (
+                  <Link to="/gestion" className="nav-link nav-li-animacion">
+                    Administrar productos
+                  </Link>
+                )}
+
+                <button onClick={logout} className="btn btn-outline-danger">
+                  Cerrar sesión
+                </button>
+              </>
+            ) : (
+              <Link to="/login" className="nav-link nav-li-animacion d-inline-flex align-items-center">
+                <i class="bi bi-person-fill fs-4 p-1" aria-hidden="true"></i>
+              </Link>
+
+            )}
+
           </ul>
         </div>
       </div>
@@ -50,3 +86,4 @@ function NavBar() {
 }
 
 export default NavBar
+

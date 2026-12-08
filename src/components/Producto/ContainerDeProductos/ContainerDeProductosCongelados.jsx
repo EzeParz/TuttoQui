@@ -1,6 +1,7 @@
 import React from 'react'
 import ListaDeProductos from '../ListaDeProductos/ListaDeProductos'
 import { useEffect, useState } from 'react'
+import {readProductosCongelados} from '../../../services/productosServices.js'
 
 function ContainerDeProductosCongelados() {
 
@@ -12,20 +13,21 @@ function ContainerDeProductosCongelados() {
 
     useEffect(() => {
 
-        async function Datos() {
-            try {
-                const respuesta = await fetch('/data/ProdCongelados.json');
-                const data = await respuesta.json();
-                setProd(data);
-            } catch (error) { 
+        readProductosCongelados()
+            .then((resp) => {
+                setProd(resp);
+            })
+            .catch((error) => {
+                console.error(error);
                 setError('Error al cargar los productos');
-            } finally {
+            })
+            .finally(() => {
                 setCargando(false);
-            }
-        }
-
-        Datos();
+            });
     }, []);
+
+    if (cargando) return <p>Cargando productos…</p>;
+    if (error) return <p role="alert">{error}</p>;
 
     return (
         <ListaDeProductos prod={prod} />

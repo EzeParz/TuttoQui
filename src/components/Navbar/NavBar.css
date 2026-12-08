@@ -1,6 +1,9 @@
 .logoNav{
     width: 15rem;
 }
+.navbar{
+    border-bottom: 2px solid rgba(20, 20, 20, 0.1);
+}
 
 .logo{
     width: 100%;

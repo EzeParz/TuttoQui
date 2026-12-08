@@ -7,8 +7,10 @@ function Inicio() {
   return (
     <div>
         <Header/>
-        <h2 className="tituloInicio my-3">Productos destacados</h2>
-        <ContainerDeProductosDestacados />
+        <div className="main-content">
+            <h2 className="tituloInicio my-3">Productos destacados</h2>
+            <ContainerDeProductosDestacados />
+        </div>
     </div>
   )
 }

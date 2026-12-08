@@ -8,6 +8,7 @@ function ListaDeProductos({ prod }) {
             {prod.map((producto) => (
                 <TarjetaDeProducto
                     key={producto.id}
+                    id={producto.id}
                     img={producto.imagen}
                     nombre={producto.nombre}
                     descripcion={producto.descripcion}

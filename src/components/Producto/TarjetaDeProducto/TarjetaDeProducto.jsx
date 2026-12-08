@@ -1,9 +1,11 @@
 import React from 'react'
 import './TarjetaDeProducto.css'
 import { useState } from 'react'
+import { useCarrito } from '../../../context/CarritoContext.jsx'
 
 
-function TarjetaDeProducto({ img, nombre, descripcion, precio, stock }) {
+function TarjetaDeProducto({id, img, nombre, descripcion, precio, stock }) {
+  const { agregarAlCarrito } = useCarrito();
   const [cantidad, setCantidad] = useState(1);
 
   const sumar = () => {
@@ -30,7 +32,7 @@ function TarjetaDeProducto({ img, nombre, descripcion, precio, stock }) {
         <button className="restar" onClick={restar}>-</button>
       </div>
       <button className="boton-agregar" onClick={() => {
-        alert(`Se han agregado ${cantidad} unidades de ${nombre} al carrito.`);
+        agregarAlCarrito({ id, nombre, imagen: img, precio, stock }, cantidad);
         setCantidad(1); // Reinicia la cantidad a 1 después de agregar al carrito
       }}>
         Agregar al carrito
