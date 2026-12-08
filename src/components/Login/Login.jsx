@@ -30,7 +30,7 @@ function Login() {
     }
 
     if (loading || enviando) {
-        return <p role="status">Verificando usuario…</p>;
+        return <p className='textVerif' role="status">Verificando usuario…</p>;
     }
 
     return (
