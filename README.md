@@ -39,7 +39,43 @@ El contexto de autenticación escucha los cambios de sesión y consulta el rol e
 
 ## Acceso de prueba
 
-Podés recorrer el catálogo desde la [demo de TuttoQui](https://tutto-qui.vercel.app/) sin iniciar sesión. Para probar el inicio de sesión, usá el ícono de perfil. Las credenciales de una cuenta de prueba todavía no están publicadas.
+Podés recorrer el catálogo desde la [demo de TuttoQui](https://tutto-qui.vercel.app/) sin iniciar sesión. Para probar el inicio de sesión, usá el ícono de perfil.
+
+```text
+Correo: hola@hotmail.com
+Contraseña: admin1234
+```
+
+La cuenta de prueba tiene acceso de cliente para probar el inicio de sesión y el carrito.
+
+
+## Capturas de Gestión
+
+El panel de Gestión reúne el formulario y el catálogo. Estas capturas muestran cómo se administran los productos con datos de ejemplo.
+
+### Agregar un producto
+
+El formulario permite elegir la categoría e ingresar el ID, el nombre, el precio, el stock, la URL de la imagen y la descripción.
+
+![Formulario de alta de productos de TuttoQui](docs/capturas/agregar-producto.png)
+
+### Consultar el catálogo
+
+La lista reúne los productos de Congelados, Frutas y Verduras. Cada fila muestra sus datos y las acciones para editar o eliminar.
+
+![Lista de productos con precio, stock y acciones](docs/capturas/lista-productos.png)
+
+### Editar un producto
+
+Al elegir Editar, el formulario se completa con los datos del producto. Se pueden guardar los cambios o cancelar la edición.
+
+![Formulario en modo edición con un producto seleccionado](docs/capturas/editar-producto.png)
+
+### Confirmar la eliminación
+
+Antes de borrar un producto, el panel muestra su nombre y pide confirmar la operación.
+
+![Cuadro de confirmación para eliminar un producto](docs/capturas/confirmar-eliminacion.png)
 
 
 ## Estructura
