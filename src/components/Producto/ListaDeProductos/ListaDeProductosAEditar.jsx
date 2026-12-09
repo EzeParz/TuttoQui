@@ -31,10 +31,10 @@ function ListaDeProductosAEditar({ prod, onEditar, onEliminar }) {
 
                     <div className="acciones">
                         <button onClick={() => onEditar(producto)}>
-                            <i class="bi bi-pencil-square"></i>
+                            <i className="bi bi-pencil-square"></i>
                         </button>
                         <button onClick={() => onEliminar(producto)}>
-                            <i class="bi bi-trash"></i>
+                            <i className="bi bi-trash"></i>
                         </button>
                     </div>
                     

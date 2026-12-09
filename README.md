@@ -37,20 +37,10 @@ El carrito usa **React Context** para compartir productos y cantidades entre las
 
 El contexto de autenticación escucha los cambios de sesión y consulta el rol en `UsuariosRoles/{uid}`. La ruta `/gestion` usa ese rol para decidir si muestra el panel. Los permisos de lectura y escritura de la base se configuran en las reglas de Firestore.
 
-## Cómo correrlo en local
+## Acceso de prueba
 
-Necesitás Node.js 20.19 o posterior dentro de la rama 20, o Node.js 22.12 o posterior, y npm.
+Podés recorrer el catálogo desde la [demo de TuttoQui](https://tutto-qui.vercel.app/) sin iniciar sesión. Para probar el inicio de sesión, usá el ícono de perfil. Las credenciales de una cuenta de prueba todavía no están publicadas.
 
-```bash
-git clone https://github.com/EzeParz/TuttoQui.git
-cd TuttoQui
-npm ci
-npm run dev
-```
-
-Abrí la URL que indique Vite en la terminal. Para generar una compilación de producción, ejecutá `npm run build`.
-
-Si querés conectar tu propia base, configurá tu proyecto Firebase en `src/firestore/config.js`. Activá el inicio de sesión por correo y contraseña y creá las colecciones `Frutas`, `Verduras` y `Congelados`. Cada producto usa los campos `Nombre`, `Descripcion` e `Imagen` como texto, y `Precio` y `Stock` como números. Para probar Gestión con tu propia cuenta, el documento `UsuariosRoles/{uid}` debe tener `rol: "admin"` y tus reglas de Firestore deben permitir las operaciones correspondientes.
 
 ## Estructura
 
