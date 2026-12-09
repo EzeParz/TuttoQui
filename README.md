@@ -1,16 +1,84 @@
-# React + Vite
+# TuttoQui
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TuttoQui es una tienda web de frutas, verduras y congelados. La desarrollé como proyecto de frontend para aplicar lo que aprendí en el curso de **React JS de Talento Tech**.
 
-Currently, two official plugins are available:
+**[Ver demo](https://tutto-qui.vercel.app/)** · **[Ver código en GitHub](https://github.com/EzeParz/TuttoQui)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Sobre TuttoQui
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+La idea fue armar una tienda donde se pueda explorar el catálogo por categoría, elegir cantidades y ver cuánto cuesta la compra. También incorporé un panel de gestión para cargar productos, actualizar precios y stock, y eliminar productos del catálogo.
 
-## Expanding the ESLint configuration
+El catálogo empezó con archivos JSON locales. Después conecté **Frutas**, **Verduras** y **Congelados** a Cloud Firestore. La sección de destacados de Inicio sigue leyendo su propio JSON local.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Funcionalidades
+
+- Catálogo por categorías y sección de productos destacados.
+- Tarjetas responsive que se acomodan en una grilla según el ancho de pantalla.
+- Carrito con controles para sumar, restar y eliminar productos, con límite de stock.
+- Subtotales por producto, total de la compra y contador de unidades.
+- Inicio y cierre de sesión con Firebase Authentication.
+- Panel de gestión para crear, editar y eliminar productos, con acceso en React limitado al rol `admin`.
+
+## Tecnologías
+
+- React, JavaScript y Vite
+- React Router
+- CSS Grid, Flexbox, Bootstrap y Bootstrap Icons
+- Firebase Authentication y Cloud Firestore
+- Git, GitHub y Vercel
+
+## ¿Cómo funciona?
+
+Los componentes de cada categoría llaman a los servicios en `src/services/productosServices.js`. El servicio consulta Firestore y adapta los nombres de los campos al formato que usan las tarjetas. Por ejemplo, convierte `Precio` en `precio`.
+
+El carrito usa **React Context** para compartir productos y cantidades entre las tarjetas, el navbar y la pantalla del carrito. El total se calcula sumando el precio de cada producto multiplicado por su cantidad. El carrito vive en memoria durante la sesión de la app y se reinicia al recargar.
+
+El contexto de autenticación escucha los cambios de sesión y consulta el rol en `UsuariosRoles/{uid}`. La ruta `/gestion` usa ese rol para decidir si muestra el panel. Los permisos de lectura y escritura de la base se configuran en las reglas de Firestore.
+
+## Cómo correrlo en local
+
+Necesitás Node.js 20.19 o posterior dentro de la rama 20, o Node.js 22.12 o posterior, y npm.
+
+```bash
+git clone https://github.com/EzeParz/TuttoQui.git
+cd TuttoQui
+npm ci
+npm run dev
+```
+
+Abrí la URL que indique Vite en la terminal. Para generar una compilación de producción, ejecutá `npm run build`.
+
+Si querés conectar tu propia base, configurá tu proyecto Firebase en `src/firestore/config.js`. Activá el inicio de sesión por correo y contraseña y creá las colecciones `Frutas`, `Verduras` y `Congelados`. Cada producto usa los campos `Nombre`, `Descripcion` e `Imagen` como texto, y `Precio` y `Stock` como números. Para probar Gestión con tu propia cuenta, el documento `UsuariosRoles/{uid}` debe tener `rol: "admin"` y tus reglas de Firestore deben permitir las operaciones correspondientes.
+
+## Estructura
+
+```text
+TuttoQui/
+├── public/
+│   ├── data/        # Datos locales de productos destacados
+│   └── img/         # Imágenes y recursos de marca
+├── src/
+│   ├── components/  # Navegación, formularios y componentes de producto
+│   ├── context/     # Sesión y carrito
+│   ├── firestore/   # Configuración de Firebase
+│   ├── pages/       # Páginas de la tienda
+│   ├── services/    # Consultas y operaciones de productos
+│   └── App.jsx      # Rutas de la aplicación
+└── README.md
+```
+
+## Lo que trabajé en este proyecto
+
+- Composición de componentes y manejo de estado con hooks y Context.
+- Consultas asíncronas con estados de carga y error.
+- Formularios controlados para crear y editar productos.
+- Navegación y rutas protegidas según el rol.
+- Diseño responsive y organización del acceso a los datos.
+
+## Autor
+
+**Ezequiel Parziale** · [GitHub](https://github.com/EzeParz) · [LinkedIn](https://www.linkedin.com/in/ezequiel-parziale-400238b2/)
+
+Proyecto realizado como parte de mi portfolio de desarrollo frontend.

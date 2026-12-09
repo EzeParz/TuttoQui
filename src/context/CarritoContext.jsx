@@ -1,7 +1,6 @@
 import { createContext, useContext } from 'react'
 import { useState } from 'react'
 
-//contexto para el modo de luz y modo oscuro
 export const CarritoContext = createContext();
 
 //consumer
