@@ -3,8 +3,8 @@ const header = '/img/header-rojo-negro.png'
 
 function Header() {
   return (
-    <div>
-        <img className="img-fluid" src={header} alt="Imagen de encabezado" />
+    <div className="container">
+        <img className="img-fluid w-100 d-block" src={header} alt="Imagen de encabezado" />
     </div>
   )
 }

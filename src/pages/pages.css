@@ -15,16 +15,15 @@ body{
 }
 
 .tituloInicio{
-    font-size: 2.7rem;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
     font-weight: 600;
     text-align: center;
-    margin: 2rem 0;
+    margin: 1.5rem 0;
 }
 .tituloInicioCarrito{
-    font-size: 2.7rem;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
     font-weight: 600;
     text-align: left;
-    padding-left: 10rem;
 }
 
 .main-content{
@@ -32,11 +31,10 @@ body{
 }
 
 .pCart{
-    font-size: 2rem;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
     font-weight: 600;
     text-align: left;
     margin-top: 1rem;
-    padding-left: 10rem;
 }
 
 .main-content:has(> .lista-de-productos, > .lista-de-productos1) {
@@ -45,7 +43,7 @@ body{
 
 .tituloInicioCarrito,
 .pCart {
-    padding-inline-start: clamp(0rem, 5vw, 4rem);
+    padding-inline-start: var(--tutto-margen);
     overflow-wrap: anywhere;
 }
 

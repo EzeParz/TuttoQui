@@ -13,7 +13,7 @@ function NavBar() {
   const { user, logout } = useAuth();
 
   return (
-    <nav className="navbar navbar-expand-md navbar-light bg-light01 sticky-top" aria-label="Navegación principal">
+    <nav className="navbar navbar-expand-xl navbar-light bg-light01 sticky-top" aria-label="Navegación principal">
       <div className="container">
         <Link className="navbar-brand logoNav" to="/">
           <img className="logo" src={logo} alt="TuttoQui - Inicio" />
@@ -24,7 +24,7 @@ function NavBar() {
         </button>
 
         <div className="collapse navbar-collapse nav-items" id="menu">
-          <ul className="navbar-nav gap-3">
+          <ul className="navbar-nav gap-2 gap-xxl-3">
             <li className="nav-item">
               <Link className="nav-link nav-li-animacion" to="/congelados">
                 CONGELADOS

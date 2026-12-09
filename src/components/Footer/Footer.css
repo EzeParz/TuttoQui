@@ -1,5 +1,5 @@
 .tutto-footer {
-  margin-top: 4rem;
+  margin-top: 2rem;
   background: #fff;
   border-top: 4px solid var(--color-rojo, #e30512);
   color: #212529;
@@ -9,28 +9,28 @@
   display: grid;
   grid-template-columns: 1.2fr .7fr 1fr;
   gap: 3rem;
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
 }
 
 .tutto-footer-logo {
   display: block;
-  width: 15rem;
+  width: 12rem;
   max-width: 100%;
   height: auto;
 }
 
 .tutto-footer-brand p {
-  margin: 1rem 0 0;
+  margin: 0.625rem 0 0;
   color: #62666b;
-  line-height: 1.8;
+  line-height: 1.55;
 }
 
 .tutto-footer-nav {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: .75rem;
+  gap: .45rem;
 }
 .tutto-footer-nav a {
   font-size: 1.1rem;
@@ -45,7 +45,7 @@
 }
 
 .tutto-footer-nav h2 {
-  margin: .5rem 0 .75rem;
+  margin: .25rem 0 .5rem;
 }
 
 .tutto-footer a {
@@ -68,7 +68,7 @@
 }
 
 .tutto-footer-message p {
-  margin: .75rem 0 1rem;
+  margin: .5rem 0 0;
   font-size: 1.7rem;
   font-weight: 700;
   line-height: 1.25;
@@ -90,8 +90,8 @@
   justify-content: space-between;
   gap: 1rem;
   border-top: 1px solid #e8e8e8;
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
   color: #62666b;
   font-size: .8rem;
 }
@@ -100,8 +100,8 @@
   .tutto-footer-content {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
   }
 
   .tutto-footer-brand {

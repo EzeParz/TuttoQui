@@ -2,30 +2,26 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    margin-top: 20px;
+    padding-top: clamp(1rem, 2vw, 1.5rem);
 }
 
 .gestion-container h1 {
-    font-size: 3rem;
-    margin-bottom: 20px;
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    text-align: center;
 }
 
 .gestion-container-1 {
-    align-items: center;
-    margin-top: 20px;
+    margin-top: 0.75rem;
 }
 
 .gestion-container-1 h2 {
-    font-size: 2rem;
-    margin-bottom: 20px;
-    text-align: left;
-    padding-left: 3rem;
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
 }
 
-.gestion-container-1 p{
-    font-size: 1.2rem;
-    text-align: left;
-    padding-left: 3rem;
-    margin-bottom: 20px;
+.gestion-container-1 p {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }

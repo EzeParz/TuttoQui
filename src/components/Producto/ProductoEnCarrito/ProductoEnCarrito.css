@@ -3,7 +3,9 @@
   display: flex;
   align-items: center !important;
   justify-content: space-between;
-  padding: 1.25rem 4rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
   border-bottom: 1px solid #ccc;
   margin: 1.5rem;
 }
@@ -13,8 +15,8 @@ ul {
   margin: 0;
 }
 .producto-en-carrito img {
-  width: 10rem;
-  height: 10rem;
+  width: 7rem;
+  height: 7rem;
   object-fit: cover;
   margin-right: 10px;
 }
@@ -23,7 +25,7 @@ ul {
   align-self: center;
   margin: 0;
   text-align: center;
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
 }
 
 @media (max-width: 1199px) {

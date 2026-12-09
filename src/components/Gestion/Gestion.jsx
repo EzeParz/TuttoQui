@@ -144,7 +144,7 @@ function Gestion() {
 
     return (
         <>
-            <div className="gestion-container">
+            <div className="container gestion-container">
                 <h1>Gestión de Productos</h1>
                 <FormularioProducto
                     datosForm={datosForm}
@@ -155,7 +155,7 @@ function Gestion() {
 
                 />
             </div>
-            <div className="gestion-container-1">
+            <div className="container gestion-container-1">
                 <h2>Lista de Productos</h2>
                 <p>En esta sección puedes gestionar los productos disponibles en la tienda. Se muestran todos los productos de las categorías Congelados, Frutas y Verduras.</p>
                 <ListaDeProductosAEditar

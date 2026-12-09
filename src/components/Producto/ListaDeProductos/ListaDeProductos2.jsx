@@ -4,7 +4,7 @@ import './ListaDeProductos.css'
 
 function ListaDeProductos2({ prod }) {
     return (
-        <div className="lista-de-productos1">
+        <div className="container lista-de-productos1">
             {prod.map((producto) => (
                 <TarjetaDeProducto2
                     key={producto.id}
